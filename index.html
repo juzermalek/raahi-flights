@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="cuelinks-verification" content="VERIFY-CL-2QOMZQTZ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raahi: find the cheapest flight from any Indian city</title>
+<meta name="description" content="Search cheap flights from every Indian airport, see the lowest fare for each day, and compare the same flight on MakeMyTrip, ixigo, Cleartrip, Goibibo and more in one tap.">
+<link rel="canonical" href="https://juzermalek.github.io/raahi-flights/">
+<meta name="theme-color" content="#002562">
+<meta property="og:title" content="Raahi: find the cheapest flight from any Indian city">
+<meta property="og:description" content="Lowest fare for each day, and one-tap comparison across India's travel sites.">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:image" content="https://juzermalek.github.io/raahi-flights/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://pics.avs.io">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@600&text=%E0%A4%B8%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%2C%E0%A4%B9%E0%A4%B0%E0%A4%B0%E0%A5%8B%E0%A4%9C%E0%A4%BC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=97e05895">
+</head>
+<body>
+<a class="skip" href="#main">Skip to search</a>
+<header class="masthead">
+  <div class="airmail" aria-hidden="true"></div>
+  <div class="wrap mast-in">
+    <a class="brand" href="./" translate="no"><img src="img/logo-header.png" alt="Raahi" width="124" height="48" fetchpriority="high"></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#search-box">Search</a>
+      <a href="#low">Low fares</a>
+      <a href="flights/">All routes</a>
+    </nav>
+    <p class="tagline" lang="hi">सस्ता सफ़र, हर रोज़</p>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Find the cheapest flight from any Indian city</h1>
+      <p class="hero-sub">See the lowest fare for each day, then compare the same flight on India's travel sites in one tap.</p>
+
+      <form class="sbox" id="search-box" autocomplete="off" novalidate>
+        <div class="trip" role="radiogroup" aria-label="Trip type">
+          <label class="trip-opt"><input type="radio" name="trip" value="O" checked> One way</label>
+          <label class="trip-opt"><input type="radio" name="trip" value="R"> Round trip</label>
+        </div>
+        <div class="sgrid">
+          <div class="cell city">
+            <label for="s-from">From</label>
+            <input id="s-from" name="from" placeholder="City or airport" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg-from" spellcheck="false">
+            <span class="cell-sub" id="sub-from">Where are you starting?</span>
+            <ul class="sugg" id="sugg-from" role="listbox"></ul>
+          </div>
+          <button type="button" class="swap" id="swap" aria-label="Swap From and To"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v14m0 0-3-3m3 3 3-3M17 20V6m0 0-3 3m3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="cell city">
+            <label for="s-to">To</label>
+            <input id="s-to" name="to" placeholder="City or airport" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg-to" spellcheck="false">
+            <span class="cell-sub" id="sub-to">Where to?</span>
+            <ul class="sugg" id="sugg-to" role="listbox"></ul>
+          </div>
+          <div class="cell">
+            <label for="s-date">Departure</label>
+            <input id="s-date" name="date" type="date" required>
+            <span class="cell-sub" id="sub-date"></span>
+          </div>
+          <div class="cell" id="cell-ret" hidden>
+            <label for="s-ret">Return</label>
+            <input id="s-ret" name="ret" type="date">
+            <span class="cell-sub">Opens on the compare sites</span>
+          </div>
+          <div class="cell">
+            <label for="s-pax">Travellers</label>
+            <select id="s-pax" name="pax">
+              <option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option>
+              <option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option>
+            </select>
+            <span class="cell-sub">Economy</span>
+          </div>
+        </div>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+        <button class="go" type="submit">Search flights</button>
+      </form>
+
+      <div class="popular">
+        <span id="pop-label">Popular routes</span>
+        <div class="pop-list" id="popular" aria-labelledby="pop-label"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap results" id="results" aria-live="polite" hidden>
+    <div class="res-head">
+      <h2 id="res-title" tabindex="-1"></h2>
+      <p id="res-sub"></p>
+    </div>
+    <div class="days" id="days" aria-label="Lowest fare by day"></div>
+
+    <div class="res-layout">
+      <div class="res-main">
+        <div class="res-tools">
+          <div class="sorts" role="group" aria-label="Sort by">
+            <button type="button" class="sort" data-sort="price" aria-pressed="true"><b>Cheapest</b><span id="sort-price"></span></button>
+            <button type="button" class="sort" data-sort="dur" aria-pressed="false"><b>Fastest</b><span id="sort-dur"></span></button>
+            <button type="button" class="sort" data-sort="time" aria-pressed="false"><b>Earliest</b><span id="sort-time"></span></button>
+          </div>
+          <div class="filt" id="filters" role="group" aria-label="Filters"></div>
+        </div>
+        <ol class="flights" id="flights"></ol>
+        <p class="note" id="res-note"></p>
+      </div>
+
+      <aside class="compare" aria-labelledby="cmp-title">
+        <h3 id="cmp-title">Check this route on</h3>
+        <p>Opens the same route and date. Their price can be lower, and they show bank offers and fees before you pay.</p>
+        <div class="sites" id="sites"></div>
+        <details class="offers" id="offers" open hidden>
+          <summary><span>Bank offers today</span><small id="of-count"></small></summary>
+          <label class="ofbank">Your card
+            <select id="of-bank"><option value="">Any bank</option></select>
+          </label>
+          <ul class="oflist" id="oflist"></ul>
+          <button type="button" class="ofmore" id="ofmore" hidden></button>
+          <p class="ofnote" id="ofnote"></p>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap low" id="low" aria-labelledby="low-title">
+    <div class="sec-head">
+      <h2 id="low-title">Low fares spotted today</h2>
+      <p>Fares we've seen from Indian airports in the last day. Prices change fast, so compare before you book.</p>
+      <p class="fresh" id="fresh"></p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter low fares">
+      <div class="chips">
+        <button type="button" class="chip" data-scope="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-scope="dom" aria-pressed="false">Within India</button>
+        <button type="button" class="chip" data-scope="intl" aria-pressed="false">Abroad</button>
+      </div>
+      <label class="pick"><span>From</span><select id="f-from"><option value="">Any city</option></select></label>
+      <label class="pick"><span>When</span><select id="f-month"><option value="">Any month</option></select></label>
+    </div>
+    <div class="tickets" id="deals"></div>
+
+    <h3 class="board-title">Cheapest seats to each place</h3>
+    <ol class="board" id="lows"></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand" translate="no"><img src="img/logo-header-white.png" alt="Raahi" width="145" height="56" loading="lazy"></p>
+      <p>Fares are the lowest recently seen by travellers. They change quickly, and the final price, fees and bank offers are shown on the booking site before you pay.</p>
+      <p>Raahi may earn a small commission when you book through some links. It doesn't change your price.</p>
+    </div>
+    <p><a href="flights/" style="color:#fff">All flight routes</a></p>
+    <p>© <span id="yr">2026</span> Raahi</p>
+  </div>
+</footer>
+<script src="app.js?v=97e05895" defer></script>
+</body>
+</html>
